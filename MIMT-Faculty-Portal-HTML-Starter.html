@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#14243b">
+<title>MIMT Faculty Portal</title>
+<style>
+:root{--navy:#14243b;--blue:#2457c5;--bg:#f3f6fb;--ink:#182235;--muted:#65738a;--line:#e2e8f0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,sans-serif}
+header{background:var(--navy);color:white;padding:20px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+main{max-width:1000px;margin:22px auto;padding:0 14px}.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px}
+h1{font-size:22px;margin:0}h2{font-size:19px;margin:0 0 12px}label{display:block;font-weight:650;margin:11px 0 5px}
+input,select{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:9px;font:inherit}
+button{border:0;border-radius:9px;padding:11px 15px;background:var(--blue);color:white;font:inherit;cursor:pointer}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}nav button{background:#e8eef8;color:#233b60}nav button.active{background:var(--blue);color:white}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>div{flex:1;min-width:180px}.hidden{display:none!important}
+.notice{padding:12px;border-radius:9px;background:#fff7df;color:#765414;margin-top:12px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.metric{padding:14px;background:#f3f6ff;border-radius:10px}.metric b{display:block;font-size:24px}
+.muted{color:var(--muted)}footer{text-align:center;color:var(--muted);padding:22px}
+</style>
+</head>
+<body>
+<header><div><h1>MIMT Faculty Portal</h1><small>Modern Education Complex · Dadabari, Kota</small></div><span id="signedIn"></span></header>
+<main>
+<section id="login" class="panel">
+<h2>लॉगिन</h2><p class="muted">Admin या Faculty के रूप में लॉगिन करें।</p>
+<div class="row"><div><label>लॉगिन प्रकार</label><select id="role"><option value="faculty">Faculty</option><option value="admin">Admin</option></select></div>
+<div><label>Login ID</label><input id="loginId" placeholder="अपनी Login ID"></div></div>
+<label>पासवर्ड</label><input id="password" type="password" placeholder="पासवर्ड">
+<p><button id="loginBtn">लॉगिन करें</button></p>
+<div class="notice">यह शुरुआती HTML डेमो है। असली सुरक्षित Login और सभी मोबाइलों पर साझा डेटा के लिए Supabase Database बाद में जोड़ा जाएगा।</div>
+<details><summary>केवल डेमो लॉगिन</summary><p>Admin: admin / demo123<br>वंश शर्मा: 2.1 / demo123<br>जितेन्द्र शर्मा: 2.2 / demo123</p></details>
+</section>
+<section id="app" class="hidden">
+<div class="panel row"><div><h2 id="welcome">डैशबोर्ड</h2><span id="roleLabel" class="muted"></span></div><div><button id="logout" type="button">लॉगआउट</button></div></div>
+<nav id="tabs"></nav><div id="content"></div>
+</section>
+</main><footer>MIMT Faculty Portal</footer>
+<script>
+const accounts=[
+{id:"admin",pw:"demo123",name:"Admin",role:"admin"},
+{id:"2.1",pw:"demo123",name:"वंश शर्मा",role:"faculty"},
+{id:"2.2",pw:"demo123",name:"जितेन्द्र शर्मा",role:"faculty"}
+];
+let user=null,tab="home";const $=id=>document.getElementById(id);
+$("loginBtn").onclick=()=>{
+ const id=$("loginId").value.trim(),pw=$("password").value,role=$("role").value;
+ user=accounts.find(a=>a.id===id&&a.pw===pw&&a.role===role);
+ if(!user){alert("डेमो Login नहीं मिला। विवरण जाँचें।");return}
+ $("login").classList.add("hidden");$("app").classList.remove("hidden");
+ $("signedIn").textContent=user.name;$("welcome").textContent="नमस्ते, "+user.name;
+ $("roleLabel").textContent=user.role==="admin"?"Owner / Admin":"Faculty";
+ tab="home";draw();
+};
+$("logout").onclick=()=>{user=null;$("app").classList.add("hidden");$("login").classList.remove("hidden");$("signedIn").textContent="";$("password").value="";};
+function draw(){
+ const admin=user.role==="admin";
+ const items=admin?[["home","डैशबोर्ड"],["faculty","फैकल्टी"],["duties","ड्यूटी"],["exams","एग्जाम शेड्यूल"],["attendance","अटेंडेंस"],["requests","रिक्वेस्ट"]]:[["home","मेरी ड्यूटी"],["exams","एग्जाम शेड्यूल"],["attendance","मेरी अटेंडेंस"],["requests","मेरी रिक्वेस्ट"]];
+ $("tabs").innerHTML=items.map(([k,n])=>`<button class="${tab===k?"active":""}" data-tab="${k}">${n}</button>`).join("");
+ $("tabs").querySelectorAll("button").forEach(b=>b.onclick=()=>{tab=b.dataset.tab;draw()});
+ const pages={
+ home:admin?'<div class="cards"><div class="metric"><b>2</b>डेमो Faculty</div><div class="metric"><b>0</b>ड्यूटी</div><div class="metric"><b>0</b>रिक्वेस्ट</div></div>':'<div class="panel"><h2>मेरी ड्यूटी</h2>अभी कोई ड्यूटी नहीं है।</div>',
+ faculty:'<div class="panel"><h2>फैकल्टी सूची</h2>वंश शर्मा (2.1)<br>जितेन्द्र शर्मा (2.2)<p class="muted">असली Faculty जोड़ने की सुविधा Database और Admin सुरक्षा जोड़ने के बाद सक्रिय होगी।</p></div>',
+ duties:'<div class="panel"><h2>ड्यूटी मैनेजमेंट</h2>ड्यूटी असाइनमेंट Database जोड़ने के बाद सक्रिय होगा।</div>',
+ exams:'<div class="panel"><h2>एग्जाम शेड्यूल</h2>यहाँ परीक्षा शेड्यूल दिखेगा।</div>',
+ attendance:'<div class="panel"><h2>अटेंडेंस</h2>GPS Attendance सुरक्षित सर्वर सत्यापन के बाद जोड़ी जाएगी।</div>',
+ requests:'<div class="panel"><h2>रिक्वेस्ट</h2>छुट्टी और समस्या की रिक्वेस्ट यहाँ दिखेंगी।</div>'
+ };
+ $("content").innerHTML=pages[tab]||pages.home;
+}
+</script>
+</body></html>
