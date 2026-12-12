@@ -1,28 +1,17 @@
-# MIMT Faculty Portal (Starter Demo)
+# MIMT Faculty Portal – Updated Demo
 
-Owner: Pankaj Sharma
+This is a browser-only demonstration of the MIMT Faculty Portal.
 
-## Included
-- Responsive Hindi-first portal interface
-- Demo Admin and two faculty accounts
-- Duty assignment, exam schedule, faculty requests, and attendance demo screens
-- Browser-local demo storage
+## Faculty management
+- Admin can add faculty with name, 10-digit mobile number, Login ID and password.
+- Duplicate Login IDs are rejected.
+- New faculty appear in the faculty list and can use the Login ID/password entered.
 
-## Demo logins
-All three demo accounts use the temporary demo password `demo123`:
-- Admin: `admin`
-- वंश शर्मा: `2.1`
-- जितेन्द्र शर्मा: `2.2`
+## Demo access
+- Admin: `admin` / `demo123`
+- Existing faculty: `2.1` / `demo123`, `2.2` / `demo123`
 
 ## Important limitations
-This is a front-end prototype only. It is **not production-ready**:
-- Data is stored only in the current browser's local storage and is not shared across devices.
-- Demo passwords are not secure authentication.
-- Faculty access restrictions are only simulated in the interface.
-- GPS geofencing, real WhatsApp/SMS, backups, audit logs, and server-side authorization are not implemented.
-- Do not enter real faculty personal data or use this demo for official attendance.
+This is NOT a production-ready system. User records and other data are stored in browser localStorage on the current device only. They are not shared between devices. Login and passwords are not securely protected by a server. Do not use this demo for official attendance, confidential data, or real staff accounts. GPS attendance, secure backend/database, and WhatsApp/SMS notifications are not implemented.
 
-## Deploy as a static preview
-Upload `index.html` to the GitHub repository. On Render, create a **Static Site**, connect this repository, and use the repository root as the publish directory. No build command is needed.
-
-For production, add a secure backend and database (for example, Supabase) with password hashing, row-level access controls, admin-only management, and verified backups before using real records.
+To update the GitHub Pages website, upload this `index.html` to the existing repository and replace the old file.
